@@ -1,0 +1,21 @@
+{
+  "name": "postgres-source",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "userdbadmin",
+    "database.password": "userdbadmin",
+    "database.dbname": "user_db",
+    "database.server.name": "pgserver",
+
+    "table.include.list": "public.users",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_slot",
+
+    "topic.prefix": "pgserver",
+    "publication.autocreate.mode": "all_tables"
+  }
+
+}

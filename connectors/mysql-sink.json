@@ -1,0 +1,23 @@
+{
+  "name": "mysql-sink",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "topics": "pgserver.public.users",
+    "connection.url": "jdbc:mysql://mysql:3306/user_db",
+    "connection.username": "userdbadmin",
+    "connection.password": "userdbadmin",
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "id",
+    "auto.create": "true",
+    "auto.evolve": "true",
+    "schema.evolution": "basic",
+    "transforms": "unwrap,route",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "([^.]+)\\.([^.]+)\\.([^.]+)",
+    "transforms.route.replacement": "$3"
+  }
+}
